@@ -1,0 +1,84 @@
+name: hackathon-todo
+version: "1.0"
+description: "Todo app evolving from console to cloud-native AI"
+
+structure:
+  specs_dir: specs
+  features_dir: specs/features
+  api_dir: specs/api
+  database_dir: specs/database
+  ui_dir: specs/ui
+  phases_dir: specs/phases  # Phase-wise specs
+
+# CRITICAL: Each phase maps to separate implementation folder
+phases:
+  - name: phase1-console
+    description: "In-memory Python console app"
+    implementation_path: implementations/phase1-console
+    specs:
+      - specs/phases/phase1-console/01-todo-crud.md
+      - specs/phases/phase1-console/02-console-ui.md
+      - specs/phases/phase1-console/03-testing.md
+    submission_deadline: "2025-12-07"
+    judge_checklist: "implementations/phase1-console/docs/submission-checklist.md"
+
+  - name: phase2-web
+    description: "Full-stack web application"
+    implementation_path: implementations/phase2-web
+    specs:
+      - specs/phases/phase2-web/01-authentication.md
+      - specs/phases/phase2-web/02-rest-api.md
+      - specs/phases/phase2-web/03-web-ui.md
+      - specs/phases/phase2-web/04-database.md
+    submission_deadline: "2025-12-14"
+    dependencies: ["phase1-console"]
+
+  - name: phase3-chatbot
+    description: "AI-powered chatbot"
+    implementation_path: implementations/phase3-chatbot
+    specs:
+      - specs/phases/phase3-chatbot/01-mcp-tools.md
+      - specs/phases/phase3-chatbot/02-chatbot-ui.md
+      - specs/phases/phase3-chatbot/03-agents-sdk.md
+      - specs/phases/phase3-chatbot/04-conversation-flow.md
+    submission_deadline: "2025-12-21"
+    dependencies: ["phase2-web"]
+
+  - name: phase4-local-k8s
+    description: "Local Kubernetes deployment"
+    implementation_path: implementations/phase4-local-k8s
+    specs:
+      - specs/phases/phase4-local-k8s/01-docker-config.md
+      - specs/phases/phase4-local-k8s/02-kubernetes.md
+      - specs/phases/phase4-local-k8s/03-helm-charts.md
+      - specs/phases/phase4-local-k8s/04-minikube.md
+    submission_deadline: "2026-01-04"
+    infra: true
+    dependencies: ["phase2-web"]
+
+  - name: phase5-cloud
+    description: "Cloud-native with event-driven architecture"
+    implementation_path: implementations/phase5-cloud
+    specs:
+      - specs/phases/phase5-cloud/01-kafka-events.md
+      - specs/phases/phase5-cloud/02-dapr-components.md
+      - specs/phases/phase5-cloud/03-cloud-deploy.md
+      - specs/phases/phase5-cloud/04-ci-cd.md
+      - specs/phases/phase5-cloud/05-advanced-features.md
+    submission_deadline: "2026-01-18"
+    infra: true
+    advanced_features: true
+    dependencies: ["phase4-local-k8s"]
+
+tools:
+  claude_code:
+    enabled: true
+    per_phase_instructions: true
+  github_spec_kit_plus:
+    enabled: true
+    auto_validate: true
+
+validation:
+  enforce_phase_separation: true
+  require_tests: true
+  require_documentation: true
